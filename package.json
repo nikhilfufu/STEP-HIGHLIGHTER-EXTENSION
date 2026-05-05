@@ -1,0 +1,96 @@
+{
+  "name": "step-highlighter",
+  "displayName": "Step Highlighter",
+  "description": "Highlights parameters and shows errors for missing step definitions",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:plaintext",
+    "onLanguage:gherkin",
+    "onLanguage:feature"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "stepHighlighter.validateSteps",
+        "title": "Validate Step Definitions"
+      }
+    ],
+    "languages": [
+      {
+        "id": "feature",
+        "aliases": ["Feature", "Gherkin"],
+        "extensions": [".feature"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Step Highlighter",
+      "properties": {
+        "stepHighlighter.stepDefinitionPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": ["**/step_definitions/**/*.js", "**/steps/**/*.js", "**/step_definitions/**/*.ts", "**/steps/**/*.ts"],
+          "description": "Glob patterns to search for step definition files"
+        },
+        "stepHighlighter.parameterPatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": ["\"([^\"]+)\"", "'([^']+)'", "\\{([^}]+)\\}", "<([^>]+)>", "\\d+"],
+          "description": "Regex patterns to identify parameters"
+        },
+        "stepHighlighter.parameterHighlightColor": {
+          "type": "string",
+          "default": "rgba(255, 255, 0, 0.3)",
+          "description": "Background color for parameter highlighting"
+        },
+        "stepHighlighter.parameterBorderColor": {
+          "type": "string",
+          "default": "yellow",
+          "description": "Border color for parameter highlighting"
+        },
+        "stepHighlighter.errorHighlightColor": {
+          "type": "string",
+          "default": "rgba(255, 0, 0, 0.2)",
+          "description": "Background color for steps without definitions"
+        },
+        "stepHighlighter.errorBorderColor": {
+          "type": "string",
+          "default": "red",
+          "description": "Border color for steps without definitions"
+        },
+        "stepHighlighter.validStepHighlightColor": {
+          "type": "string",
+          "default": "rgba(0, 255, 0, 0.1)",
+          "description": "Background color for steps with valid definitions"
+        },
+        "stepHighlighter.validStepBorderColor": {
+          "type": "string",
+          "default": "green",
+          "description": "Border color for steps with valid definitions"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  }
+}

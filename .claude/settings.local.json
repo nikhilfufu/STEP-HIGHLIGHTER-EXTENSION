@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir temp-update *)",
+      "Bash(unzip \"../req-and-roll-highlighter-0.0.4.vsix\")"
+    ]
+  }
+}
